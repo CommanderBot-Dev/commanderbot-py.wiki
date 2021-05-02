@@ -9,7 +9,7 @@ Welcome to the commanderbot-ext wiki!
 - `invite`
 - `jira`
 - `pack`
-- `ping`
+- [`ping`](./Extension:-pack)
 - `poster_board`
 - `quote`
 - [`roles`](./Extension:-roles)
