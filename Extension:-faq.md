@@ -1,64 +1,67 @@
 ## `faq`
 
-> Allows adding custom faqs which can be easily shown using a custom prefix.
+> Allows frequently asked questions (FAQ) to be registered and queried.
 
-## Options
-- `prefix`: The prefix that faqs can be invoked with - sending `?foo` with prefix `?` will show the faq `foo`
+### Options
 - `database`: The [database configuration](https://github.com/CommanderBot-Dev/commanderbot-ext/wiki/Database-configuration). This must be set explicitly, as it otherwise defaults to an in-memory cache that does not persist data.
 
-## Commands
+### Commands
 
-### User commands
+#### User commands
 
 These commands are available to all regular users.
 
-> `faq`  
-`faqs`
+> `faq`\
+> `faqs`
 
-Shows a list of available faqs.
+Shows a list of available FAQs.
 
-> `<prefix><query>`  
-`faq <query>`
+> `faq <query>`
 
-Shows an faq.
+Shows a FAQ.
 
 > `faqs details <query>`
 
-Shows details about an faq.
+Shows details about a FAQ.
 
-### Administrator commands
+#### Administrator commands
 
 These commands are available to administrators of the guild.
 
-> `faqs add <name> <content>`
+Note that a FAQ `key` is effectively a human-readable ID. All FAQ keys must be unique within the guild.
 
-Adds an faq called `name`, with the content `content`. If `faqs details` is run on the faq, it will point to this message as the "message".
+> `faqs add <key> <content>`
 
-> `faqs add <name> <message_link>`
+Adds a FAQ with the given `content` directly. The original message `link` will point to the message that invoke this command.
 
-Adds an faq called `name`, with the content in the `message_link`. If `faqs details` is run on the faq, it will point to the linked message.
+> `faqs add <key> <message_link>`
 
-> `faqs remove <name>`
+Adds a FAQ with `content` extracted from the message at `message_link`. The original message `link` will be set to `message_link`.
 
-Removes the `name` faq (after a confirmation).
+> `faqs remove <key>`
 
-> `faqs modify aliases <name> [aliases...]`
+Removes the FAQ, after prompting for confirmation.
 
-Sets faq `name`'s aliases.
+> `faqs modify content <key> <content>`
 
-> `faqs modify content <name> ...`
+Sets the FAQ's content.
 
-Changes faq `name`'s content in the same way `faqs add` works.
+> `faqs modify link <key> <message_link>`
 
-> `faqs modify link <name> <link>`
+Sets the FAQ's original message link.
 
-Sets faq `name`'s link to `link`.
+> `faqs modify aliases <key> [aliases...]`
 
-> `faqs modify tags <name> [tags...]`
+Sets the FAQ's aliases. (Whitespace-delimited; use quotes `"` to escape.)
 
-Sets faq `name`'s tags to `tags`.
+> `faqs modify tags <key> [tags...]`
 
-> `faqs configure prefix <prefix>`  
-`faqs cfg prefix <prefix>`
+Sets the FAQ's tags. (Whitespace-delimited; use quotes `"` to escape.)
 
-Sets the prefix to `prefix`.
+> `faqs configure prefix <prefix>`
+
+Sets the guild's FAQ prefix. This allows FAQs to be queried with the shorthand `<prefix><query>`. For example: the prefix `?` will cause the message `?foo` to return the FAQ `foo`.
+
+> `faqs configure match <match>`
+
+Sets the guild's FAQ match pattern (regex). If set, every message will be scanned for FAQ queries using the `match` pattern and all resulting FAQs will be returned. Empty queries will be silently ignored.
