@@ -4,10 +4,11 @@ Welcome to the commanderbot-ext wiki!
 
 ## Extensions
 
-- `faq`
+- [faq`](./Extension:-faq)
 - `help_chat`
 - `invite`
 - `jira`
+- `kick`
 - [`pack`](./Extension:-pack)
 - `ping`
 - `poster_board`
