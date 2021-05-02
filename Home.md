@@ -8,8 +8,8 @@ Welcome to the commanderbot-ext wiki!
 - `help_chat`
 - `invite`
 - `jira`
-- `pack`
-- [`ping`](./Extension:-pack)
+- [`pack`](./Extension:-pack)
+- `ping`
 - `poster_board`
 - `quote`
 - [`roles`](./Extension:-roles)
