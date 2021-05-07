@@ -32,7 +32,12 @@ You can use `beet` plugins to customize the build process. For example, if you w
     {
       "name": "commanderbot_ext.ext.pack",
       "options": {
-        "pipeline": ["beet.contrib.hangman"]
+        "pipeline": ["beet.contrib.hangman"],
+        "meta": {
+          "hangman": {
+            "match": ["*"]
+          }
+        }
       }
     }
   ]
@@ -69,7 +74,12 @@ Note that you can use the `extend` option to separate the `beet` config into its
 ```json
 // beet.json
 {
-  "pipeline": ["beet.contrib.hangman"]
+  "pipeline": ["beet.contrib.hangman"],
+  "meta": {
+    "hangman": {
+      "match": ["*"]
+    }
+  }
 }
 ```
 
@@ -104,7 +114,12 @@ Note that you'll always need to whitelist `commanderbot_ext.ext.pack.pack_genera
             "beet.contrib.hangman",
             "commanderbot_ext.ext.pack.pack_generate"
         ],
-        "pipeline": ["beet.contrib.hangman"]
+        "pipeline": ["beet.contrib.hangman"],
+        "meta": {
+          "hangman": {
+            "match": ["*"]
+          }
+        }
       }
     }
   ]
@@ -222,6 +237,9 @@ The following example shows how to enable templating alongside other features th
       "data_pack": {
         "functions": ["*"]
       }
+    },
+    "hangman": {
+      "match": ["*"]
     }
   }
 }
