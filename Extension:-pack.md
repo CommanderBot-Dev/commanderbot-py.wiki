@@ -5,15 +5,24 @@
 ## Options
 
 - `timeout`: The maximum number of seconds that builds are allowed to run for. Defaults to 5 seconds.
+- `stacktraces`: A boolean indicating if the bot should reply with the full exception tracebacks. Defaults to false.
 - `<beet config option>`: Edit the [`beet`](https://github.com/mcbeet/beet) configuration used by the bot.
 
 ## Commands
 
-The extension provides a single `pack` command that doesn't take any argument. The command is available to all users.
+The extension provides a single `pack` command. The command takes an optional `name` argument that's used for changing the name of the output data pack or resource pack. The command is available to all users.
 
 Examples usage:
 
     .pack
+    `@function demo:foo`
+    ```
+    say hello
+    ```
+
+By default, the zipfile is named after the username of the message author. You can change it by providing a name explicitly:
+
+    .pack greeting
     `@function demo:foo`
     ```
     say hello
@@ -85,7 +94,7 @@ Note that you can use the `extend` option to separate the `beet` config into its
 
 ## Plugin whitelist
 
-To turn messages into data packs and resource packs, the command feeds untrusted input into the `beet` pipeline. This is usually fine, however `lectern` has a `@require` directive that can include extra plugins dynamically. You can restrict the plugins available by specifying the `whitelist` option:
+To turn messages into data packs and resource packs, the command feeds untrusted input into the `beet` pipeline. This is usually fine, however `lectern` has a `@require` directive that can include extra plugins dynamically. If you decide to enable it, you can restrict the plugins available by specifying the `whitelist` option:
 
 ```json
 {
@@ -94,7 +103,11 @@ To turn messages into data packs and resource packs, the command feeds untrusted
     {
       "name": "commanderbot_ext.ext.pack",
       "options": {
-        "whitelist": ["commanderbot_ext.ext.pack.pack_generate"]
+        "whitelist": [
+          "lectern.contrib.require",
+          "commanderbot_ext.ext.pack.pack_generate"
+        ],
+        "require": ["lectern.contrib.require"]
       }
     }
   ]
@@ -111,9 +124,11 @@ Note that you'll always need to whitelist `commanderbot_ext.ext.pack.pack_genera
       "name": "commanderbot_ext.ext.pack",
       "options": {
         "whitelist": [
-            "beet.contrib.hangman",
-            "commanderbot_ext.ext.pack.pack_generate"
+          "lectern.contrib.require",
+          "beet.contrib.hangman",
+          "commanderbot_ext.ext.pack.pack_generate"
         ],
+        "require": ["lectern.contrib.require"],
         "pipeline": ["beet.contrib.hangman"],
         "meta": {
           "hangman": {
@@ -137,11 +152,6 @@ The `beet.contrib.render` plugin lets you process messages with [Jinja](https://
     {
       "name": "commanderbot_ext.ext.pack",
       "options": {
-        "whitelist": [
-          "beet.contrib.template_sandbox",
-          "beet.contrib.render",
-          "commanderbot_ext.ext.pack.pack_generate"
-        ],
         "require": ["beet.contrib.template_sandbox"],
         "pipeline": ["beet.contrib.render"],
         "meta": {
@@ -180,8 +190,7 @@ You can adjust the `timeout` option to stop processing abusive messages:
     {
       "name": "commanderbot_ext.ext.pack",
       "options": {
-        "timeout": 3,
-        "whitelist": ["commanderbot_ext.ext.pack.pack_generate"]
+        "timeout": 3
       }
     }
   ]
@@ -189,6 +198,8 @@ You can adjust the `timeout` option to stop processing abusive messages:
 ```
 
 By default the build stops if a message takes more than 5 seconds to process. When adjusting the timeout keep in mind that `lectern` supports including files from urls so if you care about being able to use this feature you should use a timeout that gives `lectern` enough time to download remote files.
+
+It's worth mentioning that everything here also applies if you're using `lectern.contrib.define` or `lectern.contrib.script`. These two plugins add directives that use Jinja so you should enable the sandbox if you use them with a public-facing bot.
 
 ## Example setup
 
@@ -213,19 +224,12 @@ The following example shows how to enable templating alongside other features th
 ```json
 // beet.json
 {
-  "whitelist": [
-    "beet.contrib.template_sandbox",
-    "beet.contrib.inline_function",
-    "beet.contrib.inline_function_tag",
-    "beet.contrib.render",
-    "beet.contrib.hangman",
-    "beet.contrib.scoreboard",
-    "commanderbot_ext.ext.pack.pack_generate"
-  ],
   "require": [
     "beet.contrib.template_sandbox",
     "beet.contrib.inline_function",
-    "beet.contrib.inline_function_tag"
+    "beet.contrib.inline_function_tag",
+    "lectern.contrib.define",
+    "lectern.contrib.script"
   ],
   "pipeline": [
     "beet.contrib.render",
@@ -245,4 +249,47 @@ The following example shows how to enable templating alongside other features th
 }
 ```
 
-First, the `whitelist` includes all the plugins specified in the config file, plus the one used by the bot. Then in the `require` option we're using the template sandbox to make it safe to enable templating, as well as two plugins that provide `#!function` and `#!tag` in templates. In the pipeline, we start by rendering templates, then we fold hanging indents in function files with the `hangman` plugin, and finally the `scoreboard` plugin takes care of adding objectives generated with `generate_objective()` to the data pack.
+First, in the `require` option we're using the template sandbox to make it safe to enable templating, as well as plugins that provide `#!function` and `#!tag` in templates and the `@define` and `@script` directives. In the pipeline, we start by rendering templates, then we fold hanging indents in function files with the `hangman` plugin, and finally the `scoreboard` plugin takes care of adding objectives generated with `generate_objective()` to the data pack.
+
+If you want to enable the `@require` directive you should configure the `whitelist`. The `whitelist` needs to include all the plugins specified in the config file, plus the one used by the bot.
+
+```json
+// beet.json
+{
+  "whitelist": [
+    "beet.contrib.template_sandbox",
+    "beet.contrib.inline_function",
+    "beet.contrib.inline_function_tag",
+    "lectern.contrib.require",
+    "lectern.contrib.define",
+    "lectern.contrib.script",
+    "beet.contrib.render",
+    "beet.contrib.hangman",
+    "beet.contrib.scoreboard",
+    "commanderbot_ext.ext.pack.pack_generate"
+  ],
+  "require": [
+    "beet.contrib.template_sandbox",
+    "beet.contrib.inline_function",
+    "beet.contrib.inline_function_tag",
+    "lectern.contrib.require",
+    "lectern.contrib.define",
+    "lectern.contrib.script"
+  ],
+  "pipeline": [
+    "beet.contrib.render",
+    "beet.contrib.hangman",
+    "beet.contrib.scoreboard"
+  ],
+  "meta": {
+    "render": {
+      "data_pack": {
+        "functions": ["*"]
+      }
+    },
+    "hangman": {
+      "match": ["*"]
+    }
+  }
+}
+```
