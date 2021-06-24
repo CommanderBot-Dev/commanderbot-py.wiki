@@ -228,12 +228,15 @@ The following example shows how to enable templating alongside other features th
     "beet.contrib.template_sandbox",
     "beet.contrib.inline_function",
     "beet.contrib.inline_function_tag",
+    "beet.contrib.dundervar",
+    "lectern.contrib.relative_location",
     "lectern.contrib.define",
     "lectern.contrib.script"
   ],
   "pipeline": [
     "beet.contrib.render",
     "beet.contrib.hangman",
+    "beet.contrib.relative_function_path",
     "beet.contrib.scoreboard"
   ],
   "meta": {
@@ -249,7 +252,7 @@ The following example shows how to enable templating alongside other features th
 }
 ```
 
-First, in the `require` option we're using the template sandbox to make it safe to enable templating, as well as plugins that provide `#!function` and `#!tag` in templates and the `@define` and `@script` directives. In the pipeline, we start by rendering templates, then we fold hanging indents in function files with the `hangman` plugin, and finally the `scoreboard` plugin takes care of adding objectives generated with `generate_objective()` to the data pack.
+First, in the `require` option we're using the template sandbox to make it safe to enable templating, as well as plugins that provide `#!function` and `#!tag` in templates, `__dunder__` interpolation, resource locations without namespaces `@function foo`, and the `@define` and `@script` directives. In the pipeline, we start by rendering templates, then we fold hanging indents in function files with the `hangman` plugin, we resolve relative function paths, and finally the `scoreboard` plugin takes care of adding objectives generated with `generate_objective()` to the data pack.
 
 If you want to enable the `@require` directive you should configure the `whitelist`. The `whitelist` needs to include all the plugins specified in the config file, plus the one used by the bot.
 
@@ -260,18 +263,24 @@ If you want to enable the `@require` directive you should configure the `whiteli
     "beet.contrib.template_sandbox",
     "beet.contrib.inline_function",
     "beet.contrib.inline_function_tag",
+    "beet.contrib.dundervar",
+    "lectern.contrib.relative_location",
     "lectern.contrib.require",
     "lectern.contrib.define",
     "lectern.contrib.script",
     "beet.contrib.render",
     "beet.contrib.hangman",
     "beet.contrib.scoreboard",
-    "commanderbot_ext.ext.pack.pack_generate"
+    "beet.contrib.relative_function_path",
+    "commanderbot_ext.ext.pack.pack_generate",
+    "beet.contrib.yellow_shulker_box"
   ],
   "require": [
     "beet.contrib.template_sandbox",
     "beet.contrib.inline_function",
     "beet.contrib.inline_function_tag",
+    "beet.contrib.dundervar",
+    "lectern.contrib.relative_location",
     "lectern.contrib.require",
     "lectern.contrib.define",
     "lectern.contrib.script"
@@ -279,6 +288,7 @@ If you want to enable the `@require` directive you should configure the `whiteli
   "pipeline": [
     "beet.contrib.render",
     "beet.contrib.hangman",
+    "beet.contrib.relative_function_path",
     "beet.contrib.scoreboard"
   ],
   "meta": {
