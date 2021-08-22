@@ -362,7 +362,7 @@ Check if message content contains a number of strings.
 Additional fields:
 
 - `contains: Tuple[str]`
-  - The string to check for.
+  - The strings to find.
 - `count: Optional[int]`
   - The number of unique substrings to find. For example: a value of 1 requires any of the substrings to be found, whereas a value of 2 requires at least 2 to be found. If unspecified, all substrings must be found.
 - `ignore_case: Optional[bool]`
