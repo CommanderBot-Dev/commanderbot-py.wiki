@@ -8,6 +8,7 @@
   - [Conditions](#conditions)
   - [Actions](#actions)
   - [Other data structures](#other-data-structures)
+- [Events](#events)
 
 ## Options
 
@@ -357,16 +358,20 @@ Additional fields:
 
 #### `message_content_contains` condition
 
-Check if message content contains a number of strings.
+Check if message content contains a number of substrings.
 
 Additional fields:
 
 - `contains: Tuple[str]`
-  - The strings to find.
+  - The substrings to find. Unless `count` is specified, all substrings must be found in order to pass.
 - `count: Optional[int]`
   - The number of unique substrings to find. For example: a value of 1 requires any of the substrings to be found, whereas a value of 2 requires at least 2 to be found. If unspecified, all substrings must be found.
 - `ignore_case: Optional[bool]`
   - Whether to ignore upper vs lower case.
+- `use_normalization: Optional[bool]`
+  - Whether to use unicode normalization or process the string as-is.
+- `normalization_form: Optional[str]`
+  - If enabled, the type of normalization to apply. Defaults to NFKD.
 
 #### `message_content_matches` condition
 
@@ -375,7 +380,7 @@ Check if message content matches a number of regular expressions.
 Additional fields:
 
 - `matches: Tuple[PatternWrapper]`
-  - The regular expressions to match against.
+  - The patterns (regular expressions) to match. Unless `count` is specified, all patterns must be matched in order to pass.
 - `count: Optional[int]`
   - The number of unique patterns to match. For example: a value of 1 requires any of the patterns to be matched, whereas a value of 2 requires at least 2 to be matched. If unspecified, all patterns must be matched.
 - `use_search: Optional[bool]`
@@ -449,6 +454,7 @@ Available actions:
 - [`add_roles_to_actor`](#add_roles_to_actor-action)
 - [`add_roles_to_author`](#add_roles_to_author-action)
 - [`delete_message`](#delete_message-action)
+- [`log_message`](#log_message-action)
 - [`remove_all_reactions`](#remove_all_reactions-action)
 - [`remove_own_reactions`](#remove_own_reactions-action)
 - [`remove_reactions`](#remove_reactions-action)
@@ -488,6 +494,61 @@ Additional fields:
 #### `delete_message` action
 
 Delete the message in context.
+
+#### `log_message` action
+
+Send a log message, with pings disabled by default.
+
+Additional fields:
+
+- `content: Optional[str]`
+  - The content of the message to send.
+- `channel: Optional[ChannelID]`
+  - The channel to send the message in. Defaults to the channel in context.
+- `emoji: Optional[str]`
+  - The emoji used to represent the type of message.
+- `color: Optional[Color]`
+  - The emoji used to represent the type of message.
+- `fields: Optional[Dict[str, str]]`
+  - A custom set of fields to display as part of the message. The key should correspond to an event field, and the value is the title to use for it.
+- `allowed_mentions: Optional[AllowedMentions]`
+  - The types of mentions allowed in the message. Unless otherwise specified, all mentions will be suppressed.
+
+Examples:
+
+```yaml
+name: Member joined
+description: Log when a member joins the server
+triggers:
+  - type: member_joined
+actions:
+  - type: log_message
+    content: "{member_mention} joined the server."
+    channel: 111222333444555666
+    emoji: ":wave:"
+    fields:
+      member_name: Name
+      member_id: ID
+      member_joined_at: Joined
+      member_created_at: Account created
+```
+
+```yaml
+name: Member left
+description: Log when a member leaves the server
+triggers:
+  - type: member_left
+actions:
+  - type: log_message
+    content: "{member_mention} left the server."
+    channel: 111222333444555666
+    emoji: ":door:"
+    fields:
+      member_name: Name
+      member_id: ID
+      member_joined_at: Member since
+      member_for: Member for
+```
 
 #### `remove_all_reactions` action
 
@@ -548,6 +609,8 @@ Additional fields:
   - The content of the message to send.
 - `channel: Optional[ChannelID]`
   - The channel to send the message in. Defaults to the channel in context.
+- `allowed_mentions: Optional[AllowedMentions]`
+  - The types of mentions allowed in the message. Unless otherwise specified, only "everyone" mentions will be suppressed.
 
 #### `throw_error` action
 
@@ -564,6 +627,7 @@ Additional fields:
 
 The following additional data structures are available:
 
+- [`AllowedMentions`](#AllowedMentions)
 - [`AutomodLogOptions`](#AutomodLogOptions)
 - [`ChannelsGuard`](#ChannelsGuard)
 - [`datetime.datetime`](#datetime.datetime)
@@ -572,6 +636,37 @@ The following additional data structures are available:
 - [`ReactionsGuard`](#ReactionsGuard)
 - [`RolesGuard`](#RolesGuard)
 - [Sets and tuples](#sets-and-tuples)
+
+#### `AllowedMentions`
+
+Extends `discord.AllowedMentions` to simplify de/serialization.
+
+This is a wrapper class with some additional utilities to help keep things DRY. See the [discord.py documentation of `AllowedMentions`](https://discordpy.readthedocs.io/en/stable/api.html?highlight=allowed_mentions#discord.AllowedMentions) for details on the base implementation.
+
+Generally when something asks for an `AllowedMentions`, it can be either a string:
+
+```yaml
+allowed_mentions: all
+```
+
+Or an object with fields explicitly declared:
+
+```yaml
+allowed_mentions:
+  everyone: false
+  users: false
+  roles: false
+  replied_user: true
+```
+
+Individual fields may be ommitted, in which case the final value will assume that of the bot's default `allowed_mentions` confguration.
+
+The following strings correspond to frequently-used factory methods:
+
+- `all` does not suppress any mentions.
+- `not_everyone` suppresses "everyone" mentions.
+- `only_replies` suppresses all mentions except for replies.
+- `none` suppresses all mentions.
 
 #### `AutomodLogOptions`
 
@@ -752,3 +847,29 @@ roles:
 #### Sets and tuples
 
 Anywhere a `Set` or `Tuple` is asked for, the value is deserialized from a list. If a `Set` is used, duplicates will be removed and ordering will not be preserved.
+
+## Events
+
+Strings can generally be formatted with event data. The following fields are available by default for all events that contain the underlying object:
+
+- Events with a channel:
+  - `channel_id`
+  - `channel_name`
+  - `channel_mention`
+- Events with a message:
+  - `message_id`
+  - `message_content`
+  - `message_clean_content`
+  - `message_jump_url`
+- Events with a reaction:
+  - `reaction_emoji`
+  - `reaction_count`
+- Events with an author/actor/member:
+  - `author_id` / `actor_id` / `member_id`
+  - `author_name` / `actor_name` / `member_name`
+  - `author_username` / `actor_username` / `member_username`
+  - `author_discriminator` / `actor_discriminator` / `member_discriminator`
+  - `author_mention` / `actor_mention` / `member_mention`
+  - `author_display_name` / `actor_display_name` / `member_display_name`
+
+Triggers, conditions, and actions have the ability to inject custom metadata into the event. This metadata is also accessible, using keys to refer to metadata fields at the top-level.
