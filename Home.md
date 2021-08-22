@@ -4,6 +4,7 @@ Welcome to the commanderbot-ext wiki!
 
 ## Extensions
 
+- [`automod`](./Extension:-automod)
 - [`faq`](./Extension:-faq)
 - `help_chat`
 - `invite`

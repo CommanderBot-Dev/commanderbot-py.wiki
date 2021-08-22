@@ -1,0 +1,754 @@
+# `automod`
+
+> Automate a variety of moderation tasks.
+
+- [Options](#options)
+- [Rules](#rules)
+  - [Triggers](#triggers)
+  - [Conditions](#conditions)
+  - [Actions](#actions)
+  - [Other data structures](#other-data-structures)
+
+## Options
+
+- `database`: The [database configuration](https://github.com/CommanderBot-Dev/commanderbot-ext/wiki/Database-configuration). This must be set explicitly, as it otherwise defaults to an in-memory cache that does not persist data.
+
+## Rules
+
+A rule is a piece of logic detailing how to perform an automated task.
+
+Rules are comprised of three main components: [triggers](#triggers), [conditions](#conditions), and [actions](#actions). This is how they are processed:
+
+- A rule will trigger when _any_ of its triggers fire.
+- When a rule is triggered, it will check _all_ of its conditions in sequence.
+- If all of a rule's conditions pass, it will run _all_ of its actions in sequence.
+
+Here's what a basic rule looks like:
+
+```yaml
+name: Forbid owo
+description: Delete owo and warn the author
+triggers:
+  - type: message_sent
+    description: Whenever a message is sent
+conditions:
+  - type: message_content_matches
+    description: If it contains the word owo
+    matches:
+      - pattern: \bowo\b
+        ignore_case: true
+    use_search: true
+actions:
+  - type: reply_to_message
+    description: Warn the author
+    content: owo is forbidden on this server
+```
+
+The following fields are available on rules:
+
+- `name: str`
+  - The name of the rule. Can be any arbitrary string, but snake_case tends to be
+    easier to type into chat.
+- `disabled: bool`
+  - Whether the rule is currently disabled. Defaults to false.
+- `description: Optional[str]`
+  - A human-readable description of the rule.
+- `log: Optional[AutomodLogOptions]`
+  - Override logging configuration for this rule.
+- `triggers: List[AutomodTrigger]`
+  - A list of events that may trigger the rule.
+- `conditions: List[AutomodCondition]`
+  - A list of conditions that must _all_ pass for the actions to run.
+- `actions: List[AutomodAction]`
+  - A list of actions that will all run if the conditions pass.
+
+### Triggers
+
+All triggers have the following fields:
+
+- `description: Optional[str]`
+  - A human-readable description of the trigger.
+
+Available triggers:
+
+- [`member_joined`](#member_joined-trigger)
+- [`member_left`](#member_left-trigger)
+- [`member_typing`](#member_typing-trigger)
+- [`member_updated`](#member_updated-trigger)
+- [`message_deleted`](#message_deleted-trigger)
+- [`message_edited`](#message_edited-trigger)
+- [`message_sent`](#message_sent-trigger)
+- [`message`](#message-trigger)
+- [`reaction_added`](#reaction_added-trigger)
+- [`reaction_removed`](#reaction_removed-trigger)
+- [`reaction_removed`](#reaction_removed-trigger)
+- [`reaction`](#reaction-trigger)
+- [`user_banned`](#user_banned-trigger)
+- [`user_unbanned`](#user_unbanned-trigger)
+- [`user_updated`](#user_updated-trigger)
+
+#### `member_joined` trigger
+
+Fires when an `on_member_join` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_member_join
+
+#### `member_left` trigger
+
+Fires when an `on_member_remove` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_member_remove
+
+#### `member_typing` trigger
+
+Fires when an `on_typing` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_typing
+
+Additional fields:
+
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `roles: Optional[RolesGuard]`
+  - The roles to match against. If empty, all roles will match.
+
+#### `member_updated` trigger
+
+Fires when an `on_member_update` event is received.
+
+This occurs when one or more of the following things change:
+
+- status
+- activity
+- nickname
+- roles
+- pending
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_member_update
+
+Additional fields:
+
+- `roles: Optional[RolesGuard]`
+  - The roles to match against. If empty, all roles will match.
+
+#### `message_deleted` trigger
+
+Fires when an `on_message_delete` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_message_delete
+
+Otherwise identical to [`message`](#message-trigger).
+
+#### `message_edited` trigger
+
+Fires when an `on_message_edit` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_message_edit
+
+Otherwise identical to [`message`](#message-trigger).
+
+#### `message_sent` trigger
+
+Fires when an `on_message` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_message
+
+Otherwise identical to [`message`](#message-trigger).
+
+#### `message` trigger
+
+Fires when an `on_message` or `on_message_edit` event is received.
+
+See:
+
+- https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_message
+- https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_message_edit
+
+Additional fields:
+
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `author_roles: Optional[RolesGuard]`
+  - The author roles to match against. If empty, all roles will match.
+
+#### `reaction_added` trigger
+
+Fires when an `on_reaction_add` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_reaction_add
+
+Additional fields:
+
+- `reactions: Optional[ReactionsGuard]`
+  - The reactions to match against. If empty, all reactions will match.
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `author_roles: Optional[RolesGuard]`
+  - The author roles to match against. If empty, all roles will match.
+- `actor_roles: Optional[RolesGuard]`
+  - The actor roles to match against. If empty, all roles will match.
+
+#### `reaction_removed` trigger
+
+Fires when an `on_reaction_remove` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_reaction_remove
+
+Additional fields:
+
+- `reactions: Optional[ReactionsGuard]`
+  - The reactions to match against. If empty, all reactions will match.
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `author_roles: Optional[RolesGuard]`
+  - The author roles to match against. If empty, all roles will match.
+- `actor_roles: Optional[RolesGuard]`
+  - The actor roles to match against. If empty, all roles will match.
+
+#### `reaction` trigger
+
+Fires when an `on_reaction_add` or `on_reaction_remove` event is received.
+
+See:
+
+- https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_reaction_add
+- https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_reaction_remove
+
+Additional fields:
+
+- `reactions: Optional[ReactionsGuard]`
+  - The reactions to match against. If empty, all reactions will match.
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `author_roles: Optional[RolesGuard]`
+  - The author roles to match against. If empty, all roles will match.
+- `actor_roles: Optional[RolesGuard]`
+  - The actor roles to match against. If empty, all roles will match.
+
+#### `user_banned` trigger
+
+Fires when an `on_member_ban` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_member_ban
+
+#### `user_unbanned` trigger
+
+Fires when an `on_member_unban` event is received.
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_member_unban
+
+#### `user_updated` trigger
+
+Fires when an `on_user_update` event is received.
+
+This occurs when one or more of the following things change:
+
+- avatar
+- username
+- discriminator
+
+See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discord.on_user_update
+
+### Conditions
+
+All conditions have the following fields:
+
+- `description: Optional[str]`
+  - A human-readable description of the condition.
+
+Available conditions:
+
+- [`actor_account_age`](#actor_account_age-condition)
+- [`actor_is_not_bot`](#actor_is_not_bot-condition)
+- [`actor_is_not_self`](#actor_is_not_self-condition)
+- [`actor_roles`](#actor_roles-condition)
+- [`any_of`](#any_of-condition)
+- [`all_of`](#all_of-condition)
+- [`author_account_age`](#author_account_age-condition)
+- [`author_is_not_bot`](#author_is_not_bot-condition)
+- [`author_is_not_self`](#author_is_not_self-condition)
+- [`author_roles`](#author_roles-condition)
+- [`message_content_contains`](#message_content_contains-condition)
+- [`message_content_matches`](#message_content_matches-condition)
+- [`message_has_attachments`](#message_has_attachments-condition)
+- [`message_has_embeds`](#message_has_embeds-condition)
+- [`message_has_links`](#message_has_links-condition)
+- [`message_mentions_roles`](#message_mentions_roles-condition)
+- [`message_mentions_users`](#message_mentions_users-condition)
+- [`throw_error`](#throw_error-condition)
+
+#### `actor_account_age` condition
+
+Check if the actor's account is a certain age.
+
+Additional fields:
+
+- `more_than: Optional[timedelta]`
+  - The lower bound to check against, if any.
+- `less_than: Optional[timedelta]`
+  - The upper bound to check against,if any.
+
+#### `actor_is_not_bot` condition
+
+Check if the actor in context is not a bot.
+
+#### `actor_is_not_self` condition
+
+Check if the actor in context is not the bot itself.
+
+#### `actor_roles` condition
+
+Check if the actor in context has certain roles.
+
+Additional fields:
+
+- `roles: RolesGuard`
+  - The roles to match against.
+
+#### `any_of` condition
+
+Check if a number of sub-conditions pass (logical OR).
+
+Additional fields:
+
+- `conditions: Tuple[AutomodCondition]`
+  - The sub-conditions to check.
+- `count: Optional[int]`
+  - The number of sub-conditions that must pass. If unspecified, only a single sub-condition is required to pass.
+
+#### `all_of` condition
+
+Check if all sub-conditions pass (logical AND).
+
+Note that this is effectively equivalent to `any_of` with a `count` set to the number of sub-conditions. The distinction exists for clarity and convenience.
+
+Additional fields:
+
+- `conditions: Tuple[AutomodCondition]`
+  - The sub-conditions to check.
+
+#### `author_account_age` condition
+
+Check if the author's account is a certain age.
+
+Additional fields:
+
+- `more_than: Optional[timedelta]`
+  - The lower bound to check against, if any.
+- `less_than: Optional[timedelta]`
+  - The upper bound to check against,if any.
+
+#### `author_is_not_bot` condition
+
+Check if the author in context is not a bot.
+
+#### `author_is_not_self` condition
+
+Check if the author in context is not the bot itself.
+
+#### `author_roles` condition
+
+Check if the author in context has certain roles.
+
+Additional fields:
+
+- `roles: RolesGuard`
+  - The roles to match against.
+
+#### `message_content_contains` condition
+
+Check if message content contains a number of strings.
+
+Additional fields:
+
+- `contains: Tuple[str]`
+  - The string to check for.
+- `count: Optional[int]`
+  - The number of unique substrings to find. For example: a value of 1 requires any of the substrings to be found, whereas a value of 2 requires at least 2 to be found. If unspecified, all substrings must be found.
+- `ignore_case: Optional[bool]`
+  - Whether to ignore upper vs lower case.
+
+#### `message_content_matches` condition
+
+Check if message content matches a number of regular expressions.
+
+Additional fields:
+
+- `matches: Tuple[PatternWrapper]`
+  - The regular expressions to match against.
+- `count: Optional[int]`
+  - The number of unique patterns to match. For example: a value of 1 requires any of the patterns to be matched, whereas a value of 2 requires at least 2 to be matched. If unspecified, all patterns must be matched.
+- `use_search: Optional[bool]`
+  - Whether to search the entire string instead of using an anchored match.
+- `use_normalization: Optional[bool]`
+  - Whether to use unicode normalization or process the string as-is.
+- `normalization_form: Optional[str]`
+  - If enabled, the type of normalization to apply. Defaults to NFKD.
+
+#### `message_has_attachments` condition
+
+Check if the message has attachments.
+
+Additional fields:
+
+- `count: Optional[IntegerRange]`
+  - The number of attachments to check for, if bounded.
+
+#### `message_has_embeds` condition
+
+Check if the message has embeds.
+
+Additional fields:
+
+- `count: Optional[IntegerRange]`
+  - The number of embeds to check for, if bounded.
+
+#### `message_has_links` condition
+
+Check if the message has links.
+
+Additional fields:
+
+- `count: Optional[IntegerRange]`
+  - The number of links to check for, if bounded.
+
+#### `message_mentions_roles` condition
+
+Check if the message contains role mentions.
+
+Additional fields:
+
+- `roles: Optional[RolesGuard]`
+  - The roles to match against. If empty, all roles will match.
+
+#### `message_mentions_users` condition
+
+Check if the message contains user mentions.
+
+#### `throw_error` condition
+
+Throw an error when checking the condition.
+
+Intended for testing and debugging.
+
+Additional fields:
+
+- `error: str`
+  - A human-readable error message.
+
+### Actions
+
+All actions have the following fields:
+
+- `description: Optional[str]`
+  - A human-readable description of the action.
+
+Available actions:
+
+- [`add_reactions`](#add_reactions-action)
+- [`add_roles_to_actor`](#add_roles_to_actor-action)
+- [`add_roles_to_author`](#add_roles_to_author-action)
+- [`delete_message`](#delete_message-action)
+- [`remove_all_reactions`](#remove_all_reactions-action)
+- [`remove_own_reactions`](#remove_own_reactions-action)
+- [`remove_reactions`](#remove_reactions-action)
+- [`remove_roles_from_actor`](#remove_roles_from_actor-action)
+- [`remove_roles_from_author`](#remove_roles_from_author-action)
+- [`reply_to_message`](#reply_to_message-action)
+- [`send_message`](#send_message-action)
+- [`throw_error`](#throw_error-action)
+
+#### `add_reactions` action
+
+Add reactions to the message in context.
+
+Additional fields:
+
+- `reactions: Tuple[str]`
+  - The reactions to add.
+
+#### `add_roles_to_actor` action
+
+Add roles to the actor in context.
+
+Additional fields:
+
+- `roles: Tuple[RoleID]`
+  - The roles to add.
+
+#### `add_roles_to_author` action
+
+Add roles to the author in context.
+
+Additional fields:
+
+- `roles: Tuple[RoleID]`
+  - The roles to add.
+
+#### `delete_message` action
+
+Delete the message in context.
+
+#### `remove_all_reactions` action
+
+Remove all reactions from the message in context.
+
+#### `remove_own_reactions` action
+
+Remove the bot's own reactions from the message in context.
+
+Additional fields:
+
+- `reactions: Tuple[str]`
+  - The reactions to remove.
+
+#### `remove_reactions` action
+
+Remove certain reactions from the message in context.
+
+Additional fields:
+
+- `reactions: Tuple[str]`
+  - The reactions to remove.
+
+#### `remove_roles_from_actor` action
+
+Remove roles from the actor in context.
+
+Additional fields:
+
+- `roles: Tuple[RoleID]`
+  - The roles to remove.
+
+#### `remove_roles_from_author` action
+
+Remove roles from the author in context.
+
+Additional fields:
+
+- `roles: Tuple[RoleID]`
+  - The roles to remove.
+
+#### `reply_to_message` action
+
+Reply to the message in context.
+
+Additional fields:
+
+- `content: str`
+  - The content of the message to send.
+
+#### `send_message` action
+
+Send a message.
+
+Additional fields:
+
+- `content: str`
+  - The content of the message to send.
+- `channel: Optional[ChannelID]`
+  - The channel to send the message in. Defaults to the channel in context.
+
+#### `throw_error` action
+
+Throw an error when running the action.
+
+Intended for testing and debugging.
+
+Additional fields:
+
+- `error: str`
+  - A human-readable error message.
+
+### Other data structures
+
+The following additional data structures are available:
+
+- [`AutomodLogOptions`](#AutomodLogOptions)
+- [`ChannelsGuard`](#ChannelsGuard)
+- [`datetime.datetime`](#datetime.datetime)
+- [`datetime.timedelta`](#datetime.timedelta)
+- [`IntegerRange`](#IntegerRange)
+- [`ReactionsGuard`](#ReactionsGuard)
+- [`RolesGuard`](#RolesGuard)
+- [Sets and tuples](#sets-and-tuples)
+
+#### `AutomodLogOptions`
+
+Data container for various log options.
+
+The following fields are available:
+
+- `channel: ChannelID`
+  - The ID of the channel to log in.
+- `stacktrace: Optional[bool]`
+  - Whether to print error stacktraces.
+- `emoji: Optional[str] `
+  - The emoji used to represent the type of message.
+- `color: Optional[Color] `
+  - The color used for embed stripes.
+
+#### `datetime.datetime`
+
+Python's built-in `datetime.datetime` is serialized into a string using `.isoformat()` and deserialized using `datetime.fromisoformat()`.
+
+#### `datetime.timedelta`
+
+Python's built-in `datetime.timedelta` is serialized into an object with 3 fields:
+
+```yaml
+more_than:
+  days: 0
+  seconds: 3600
+  microseconds: 500
+```
+
+However it can be deserialized either from a number interpreted as the number of milliseconds:
+
+```yaml
+more_than: 2500
+```
+
+Or from an object with a variety of fields available in the `timedelta` constructor:
+
+```yaml
+more_than:
+  weeks: 0
+  days: 0
+  hours: 0
+  minutes: 0
+  seconds: 0
+  milliseconds: 0
+  microseconds: 0
+```
+
+#### `ChannelsGuard`
+
+Check whether a channel matches a set of channels.
+
+The following fields are available:
+
+- `include: Set[ChannelID]`
+  - The channels to include. A channel will match if it is in this set.
+- `exclude: Set[ChannelID]`
+  - The channels to exclude. A channel will match if it is not in this set.
+
+Works similar to other guards but with channel IDs:
+
+```yaml
+channels: [123456789987654321, 111222333444555666]
+```
+
+#### `IntegerRange`
+
+An integer range with optional upper and lower bounds.
+
+The following fields are available:
+
+- `min: Optional[int]`
+  - The lower bound of the range.
+- `max: Optional[int]`
+  - The upper bound of the range.
+
+A single integer will result in an equal lower and upper bound:
+
+```yaml
+count: 5
+```
+
+Which is equivalent to:
+
+```yaml
+count:
+  min: 5
+  max: 5
+```
+
+Either `min` or `max` can be omitted for an unbounded range.
+
+This will create an unbounded range with only an upper bound:
+
+```yaml
+count:
+  max: 1
+```
+
+#### `ReactionsGuard`
+
+Check whether a reaction matches a set of reactions.
+
+The following fields are available:
+
+- `include: Set[str]`
+  - The reactions to include. A reaction will match if it is in this set.
+- `exclude: Set[str]`
+  - The reactions to exclude. A reaction will match if it is not in this set.
+- `count: Optional[IntegerRange]`
+  - The number of reactions to check for.
+
+Works similar to other guards but with emoji strings:
+
+```yaml
+reactions: ["👍", "👌"]
+```
+
+Custom emoji can be provided like so:
+
+```yaml
+reactions: ["👍", "👌", "<:my_emoji:123456789987654321>"]
+```
+
+There's also an option to match the number of reactions within a certain range. This will only trigger on the first of any reaction:
+
+```yaml
+reactions:
+  include: ["👍", "👌"]
+  count: 1
+```
+
+This will trigger when there is anywhere from 2 to 4 of any reaction:
+
+```yaml
+reactions:
+  include: ["👍", "👌"]
+  count: [2, 4]
+```
+
+Note that if a user is able to remove and/or re-apply their reaction, it may cause the trigger to fire repeatedly.
+
+#### `RolesGuard`
+
+Check whether a role matches a set of roles.
+
+The following fields are available:
+
+- `include: Set[RoleID]`
+  - The roles to include. A member will match if they have at least one of these.
+- `exclude: Set[RoleID]`
+  - The roles to exclude. A member will match if they have none of these.
+
+A list of role IDs is converted into an include-list:
+
+```yaml
+roles: [123456789987654321, 111222333444555666]
+```
+
+Otherwise, an object can be provided with an `include` or `exclude` field.
+
+With `include`, a member will match if they have _at least one_ of the roles:
+
+```yaml
+roles:
+  include: [123456789987654321, 111222333444555666]
+```
+
+With `exclude`, a member will match if they have _none_ of the roles:
+
+```yaml
+roles:
+  exclude: [123456789987654321, 111222333444555666]
+```
+
+#### Sets and tuples
+
+Anywhere a `Set` or `Tuple` is asked for, the value is deserialized from a list. If a `Set` is used, duplicates will be removed and ordering will not be preserved.
