@@ -167,6 +167,8 @@ See:
 
 Additional fields:
 
+- `content: Optional[str]`
+  - The exact message content to match. If provided, the message must match one of these strings exactly. For more complex/flexible matching logic, consider using the `message_content_contains` or `message_content_matches` conditions.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `author_roles: Optional[RolesGuard]`
@@ -871,5 +873,15 @@ Strings can generally be formatted with event data. The following fields are ava
   - `author_discriminator` / `actor_discriminator` / `member_discriminator`
   - `author_mention` / `actor_mention` / `member_mention`
   - `author_display_name` / `actor_display_name` / `member_display_name`
+  - `author_nick` / `actor_nick` / `member_nick`
+  - `author_joined_at` / `actor_joined_at` / `member_joined_at`
+  - `author_member_for` / `actor_member_for` / `member_member_for`
+  - `author_created_at` / `actor_created_at` / `member_created_at`
+- Events with a user:
+  - `author_id`
+  - `author_name`
+  - `author_username`
+  - `author_discriminator`
+  - `author_mention`
 
 Triggers, conditions, and actions have the ability to inject custom metadata into the event. This metadata is also accessible, using keys to refer to metadata fields at the top-level.
