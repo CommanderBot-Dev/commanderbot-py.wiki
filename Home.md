@@ -1,4 +1,4 @@
-Welcome to the commanderbot-ext wiki!
+Welcome to the `commanderbot-py` wiki!
 
 - [Database configuration](./Database-configuration)
 

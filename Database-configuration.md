@@ -4,7 +4,7 @@ Note that extensions each have their own individual database definition and do n
 
 ## `in_memory`
 
-Data will *not* be persisted and will remain transiently in-memory only. This is often the default when no explicit `database` options are supplied.
+Data will _not_ be persisted and will remain transiently in-memory only. This is often the default when no explicit `database` options are supplied.
 
 ## `json`
 
@@ -26,7 +26,7 @@ Here's a minimal example, which only specifies a path to a JSON file:
 {
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.faq",
+      "name": "commanderbot.ext.faq",
       "options": {
         "database": "path/to/some/file.json"
       }
@@ -43,7 +43,7 @@ Here's a more complete and explicit example that disables file creation and sets
 {
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.faq",
+      "name": "commanderbot.ext.faq",
       "options": {
         "database": {
           "type": "json",
@@ -55,5 +55,3 @@ Here's a more complete and explicit example that disables file creation and sets
   ]
 }
 ```
-
-

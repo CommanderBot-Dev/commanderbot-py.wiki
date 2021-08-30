@@ -39,7 +39,7 @@ You can use `beet` plugins to customize the build process. For example, if you w
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "pipeline": ["beet.contrib.hangman"],
         "meta": {
@@ -71,7 +71,7 @@ Note that you can use the `extend` option to separate the `beet` config into its
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "extend": ["beet.json"]
       }
@@ -101,11 +101,11 @@ To turn messages into data packs and resource packs, the command feeds untrusted
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "whitelist": [
           "lectern.contrib.require",
-          "commanderbot_ext.ext.pack.pack_generate"
+          "commanderbot.ext.pack.pack_generate"
         ],
         "require": ["lectern.contrib.require"]
       }
@@ -114,19 +114,19 @@ To turn messages into data packs and resource packs, the command feeds untrusted
 }
 ```
 
-Note that you'll always need to whitelist `commanderbot_ext.ext.pack.pack_generate` as it's required by the bot. Of course if you add other plugins to the pipeline you need to add them to the whitelist as well.
+Note that you'll always need to whitelist `commanderbot.ext.pack.pack_generate` as it's required by the bot. Of course if you add other plugins to the pipeline you need to add them to the whitelist as well.
 
 ```json
 {
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "whitelist": [
           "lectern.contrib.require",
           "beet.contrib.hangman",
-          "commanderbot_ext.ext.pack.pack_generate"
+          "commanderbot.ext.pack.pack_generate"
         ],
         "require": ["lectern.contrib.require"],
         "pipeline": ["beet.contrib.hangman"],
@@ -150,7 +150,7 @@ The `beet.contrib.render` plugin lets you process messages with [Jinja](https://
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "require": ["beet.contrib.template_sandbox"],
         "pipeline": ["beet.contrib.render"],
@@ -188,7 +188,7 @@ You can adjust the `timeout` option to stop processing abusive messages:
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "timeout": 3
       }
@@ -211,7 +211,7 @@ The following example shows how to enable templating alongside other features th
   "command_prefix": ".",
   "extensions": [
     {
-      "name": "commanderbot_ext.ext.pack",
+      "name": "commanderbot.ext.pack",
       "options": {
         "timeout": 3,
         "extend": ["beet.json"]
@@ -272,7 +272,7 @@ If you want to enable the `@require` directive you should configure the `whiteli
     "beet.contrib.hangman",
     "beet.contrib.scoreboard",
     "beet.contrib.relative_function_path",
-    "commanderbot_ext.ext.pack.pack_generate",
+    "commanderbot.ext.pack.pack_generate",
     "beet.contrib.yellow_shulker_box"
   ],
   "require": [

@@ -12,7 +12,7 @@
 
 ## Options
 
-- `database`: The [database configuration](https://github.com/CommanderBot-Dev/commanderbot-ext/wiki/Database-configuration). This must be set explicitly, as it otherwise defaults to an in-memory cache that does not persist data.
+- `database`: The [database configuration](https://github.com/CommanderBot-Dev/commanderbot/wiki/Database-configuration). This must be set explicitly, as it otherwise defaults to an in-memory cache that does not persist data.
 
 ## Rules
 
