@@ -600,6 +600,8 @@ Additional fields:
 
 - `content: str`
   - The content of the message to send.
+- `allowed_mentions: Optional[AllowedMentions]`
+  - The types of mentions allowed in the message. Unless otherwise specified, only "everyone" mentions will be suppressed.
 
 #### `send_message` action
 
