@@ -8,7 +8,7 @@
   - [Conditions](#conditions)
   - [Actions](#actions)
   - [Other data structures](#other-data-structures)
-- [Events](#events)
+- [Event metadata](#event-metadata)
 
 ## Options
 
@@ -148,6 +148,21 @@ Additional fields:
   - The author roles to match against. If empty, all roles will match.
 - `victim_roles: Optional[RolesGuard]`
   - The victom roles to match against. If empty, all roles will match.
+
+Event metadata:
+
+- `removed_user_mentions: str`
+  - Space-delimited mentions of all users that were mentioned.
+- `removed_user_mention_names: str`
+  - Space-delimited names of all users that were mentioned.
+- `removed_role_mentions: str`
+  - Space-delimited mentions of all roles that were mentioned.
+- `removed_role_mention_names: str`
+  - Space-delimited names of all roles that were mentioned.
+- `removed_mentions: str`
+  - Space-delimited mentions of all users and roles that were mentioned.
+- `removed_mention_names: str`
+  - Space-delimited names of all users and roles that were mentioned.
 
 #### `message_deleted` trigger
 
@@ -445,9 +460,23 @@ Additional fields:
 - `roles: Optional[RolesGuard]`
   - The roles to match against. If empty, all roles will match.
 
+Event metadata:
+
+- `mentioned_roles: str`
+  - Space-delimited mentions of all roles that were mentioned.
+- `mentioned_role_names: str`
+  - Space-delimited names of all roles that were mentioned.
+
 #### `message_mentions_users` condition
 
 Check if the message contains user mentions.
+
+Event metadata:
+
+- `mentioned_users: str`
+  - Space-delimited mentions of all users that were mentioned.
+- `mentioned_user_names: str`
+  - Space-delimited names of all users that were mentioned.
 
 #### `throw_error` condition
 
@@ -869,9 +898,11 @@ roles:
 
 Anywhere a `Set` or `Tuple` is asked for, the value is deserialized from a list. If a `Set` is used, duplicates will be removed and ordering will not be preserved.
 
-## Events
+## Event metadata
 
-Strings can generally be formatted with event data. The following fields are available by default for all events that contain the underlying object:
+Events contain metadata that can be accessed in string templates using braces: `{some_metadata_key}`.
+
+The following fields are available by default for all events that contain the respective object:
 
 - Events with a channel:
   - `channel_id`
@@ -903,4 +934,4 @@ Strings can generally be formatted with event data. The following fields are ava
   - `author_discriminator`
   - `author_mention`
 
-Triggers, conditions, and actions have the ability to inject custom metadata into the event. This metadata is also accessible, using keys to refer to metadata fields at the top-level.
+Some triggers, conditions, and actions will provide additional event metadata based on context.
