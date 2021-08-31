@@ -132,6 +132,23 @@ Additional fields:
 - `roles: Optional[RolesGuard]`
   - The roles to match against. If empty, all roles will match.
 
+#### `mentions_removed_from_message` trigger
+
+Fires when mentions are removed from a message.
+
+This triggers listens for `on_message_edit` and `on_message_delete` events, and uses different logic based on which type of event was received.
+
+This can be used for detecting suspected ghost pings.
+
+Additional fields:
+
+- `channels: Optional[ChannelsGuard]`
+  - The channels to match against. If empty, all channels will match.
+- `author_roles: Optional[RolesGuard]`
+  - The author roles to match against. If empty, all roles will match.
+- `victim_roles: Optional[RolesGuard]`
+  - The victom roles to match against. If empty, all roles will match.
+
 #### `message_deleted` trigger
 
 Fires when an `on_message_delete` event is received.
