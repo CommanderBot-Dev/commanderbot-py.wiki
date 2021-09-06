@@ -529,6 +529,8 @@ Additional fields:
 
 - `roles: Tuple[RoleID]`
   - The roles to add.
+- `reason: Optional[str]`
+  - The reason why roles were added, if any.
 
 #### `add_roles_to_author` action
 
@@ -538,6 +540,8 @@ Additional fields:
 
 - `roles: Tuple[RoleID]`
   - The roles to add.
+- `reason: Optional[str]`
+  - The reason why roles were added, if any.
 
 #### `delete_message` action
 
