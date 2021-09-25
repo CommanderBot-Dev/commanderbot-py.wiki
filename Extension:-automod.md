@@ -310,6 +310,7 @@ Available conditions:
 - [`message_has_links`](#message_has_links-condition)
 - [`message_mentions_roles`](#message_mentions_roles-condition)
 - [`message_mentions_users`](#message_mentions_users-condition)
+- [`none_of`](#none_of-condition)
 - [`throw_error`](#throw_error-condition)
 
 #### `actor_account_age` condition
@@ -477,6 +478,15 @@ Event metadata:
   - Space-delimited mentions of all users that were mentioned.
 - `mentioned_user_names: str`
   - Space-delimited names of all users that were mentioned.
+
+#### `none_of` condition
+
+Passes if and only if none of the sub-conditions pass.
+
+Additional fields:
+
+- `conditions: Tuple[Condition]`
+  - The sub-conditions to check.
 
 #### `throw_error` condition
 
