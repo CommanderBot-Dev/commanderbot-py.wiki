@@ -535,6 +535,7 @@ Available actions:
 - [`add_roles_to_author`](#add_roles_to_author-action)
 - [`add_users_to_thread`](#add_users_to_thread-action)
 - [`delete_message`](#delete_message-action)
+- [`join_thread`](#join_thread-action)
 - [`log_message`](#log_message-action)
 - [`remove_all_reactions`](#remove_all_reactions-action)
 - [`remove_own_reactions`](#remove_own_reactions-action)
@@ -590,6 +591,12 @@ Additional fields:
 #### `delete_message` action
 
 Delete the message in context.
+
+#### `join_thread` action
+
+Join the thread in context.
+
+Even though bots receive events for a thread, they are not listed as a member of the thread automatically. This can cause issues with sending messages; for example, the first message may be duplicated if the bot is not listed as a member of it.
 
 #### `log_message` action
 
