@@ -84,6 +84,7 @@ Available triggers:
 - [`reaction_removed`](#reaction_removed-trigger)
 - [`reaction_removed`](#reaction_removed-trigger)
 - [`reaction`](#reaction-trigger)
+- [`thread_joined`](#thread_joined-trigger)
 - [`user_banned`](#user_banned-trigger)
 - [`user_unbanned`](#user_unbanned-trigger)
 - [`user_updated`](#user_updated-trigger)
@@ -239,6 +240,17 @@ Additional fields:
   - The author roles to match against. If empty, all roles will match.
 - `actor_roles: Optional[RolesGuard]`
   - The actor roles to match against. If empty, all roles will match.
+
+#### `thread_joined` trigger
+
+Fires when an `on_thread_join` event is received.
+
+See: https://discordpy.readthedocs.io/en/master/api.html#discord.on_thread_join
+
+Additional fields:
+
+- `parent_channels: Optional[ChannelsGuard]`
+  - The parent channels to match against. If empty, all channels will match.
 
 #### `reaction` trigger
 
@@ -521,6 +533,7 @@ Available actions:
 - [`add_reactions`](#add_reactions-action)
 - [`add_roles_to_actor`](#add_roles_to_actor-action)
 - [`add_roles_to_author`](#add_roles_to_author-action)
+- [`add_users_to_thread`](#add_users_to_thread-action)
 - [`delete_message`](#delete_message-action)
 - [`log_message`](#log_message-action)
 - [`remove_all_reactions`](#remove_all_reactions-action)
@@ -562,6 +575,17 @@ Additional fields:
   - The roles to add.
 - `reason: Optional[str]`
   - The reason why roles were added, if any.
+
+#### `add_users_to_thread` action
+
+Add users to the thread in context.
+
+Additional fields:
+
+- `users: Tuple[UserID]`
+  - The users to add to the thread.
+- `roles: Tuple[RoleID]`
+  - The roles to add to the thread. Any user with any of these roles will be added.
 
 #### `delete_message` action
 
