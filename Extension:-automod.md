@@ -54,13 +54,13 @@ The following fields are available on rules:
   - Whether the rule is currently disabled. Defaults to false.
 - `description: Optional[str]`
   - A human-readable description of the rule.
-- `log: Optional[AutomodLogOptions]`
+- `log: Optional[LogOptions]`
   - Override logging configuration for this rule.
-- `triggers: List[AutomodTrigger]`
+- `triggers: List[Trigger]`
   - A list of events that may trigger the rule.
-- `conditions: List[AutomodCondition]`
+- `conditions: List[Condition]`
   - A list of conditions that must _all_ pass for the actions to run.
-- `actions: List[AutomodAction]`
+- `actions: List[Action]`
   - A list of actions that will all run if the conditions pass.
 
 ### Triggers
@@ -311,6 +311,7 @@ Available conditions:
 - [`message_mentions_roles`](#message_mentions_roles-condition)
 - [`message_mentions_users`](#message_mentions_users-condition)
 - [`none_of`](#none_of-condition)
+- [`not`](#not-condition)
 - [`throw_error`](#throw_error-condition)
 
 #### `actor_account_age` condition
@@ -347,7 +348,7 @@ Check if a number of sub-conditions pass (logical OR).
 
 Additional fields:
 
-- `conditions: Tuple[AutomodCondition]`
+- `conditions: Tuple[Condition]`
   - The sub-conditions to check.
 - `count: Optional[int]`
   - The number of sub-conditions that must pass. If unspecified, only a single sub-condition is required to pass.
@@ -360,7 +361,7 @@ Note that this is effectively equivalent to `any_of` with a `count` set to the n
 
 Additional fields:
 
-- `conditions: Tuple[AutomodCondition]`
+- `conditions: Tuple[Condition]`
   - The sub-conditions to check.
 
 #### `author_account_age` condition
@@ -482,6 +483,15 @@ Event metadata:
 #### `none_of` condition
 
 Passes if and only if none of the sub-conditions pass.
+
+Additional fields:
+
+- `conditions: Tuple[Condition]`
+  - The sub-conditions to check.
+
+#### `not` condition
+
+Passes if any of the sub-conditions fail.
 
 Additional fields:
 
@@ -692,7 +702,7 @@ Additional fields:
 The following additional data structures are available:
 
 - [`AllowedMentions`](#AllowedMentions)
-- [`AutomodLogOptions`](#AutomodLogOptions)
+- [`LogOptions`](#LogOptions)
 - [`ChannelsGuard`](#ChannelsGuard)
 - [`datetime.datetime`](#datetime.datetime)
 - [`datetime.timedelta`](#datetime.timedelta)
@@ -732,7 +742,7 @@ The following strings correspond to frequently-used factory methods:
 - `only_replies` suppresses all mentions except for replies.
 - `none` suppresses all mentions.
 
-#### `AutomodLogOptions`
+#### `LogOptions`
 
 Data container for various log options.
 
