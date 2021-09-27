@@ -807,6 +807,8 @@ The following fields are available:
   - The emoji used to represent the type of message.
 - `color: Optional[Color] `
   - The color used for embed stripes.
+- `allowed_mentions: Optional[AllowedMentions]`
+  - The types of mentions allowed in log messages. Unless otherwise specified, all mentions will be suppressed.
 
 #### `datetime.datetime`
 
