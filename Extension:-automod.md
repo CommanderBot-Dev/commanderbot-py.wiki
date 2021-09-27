@@ -84,7 +84,7 @@ Available triggers:
 - [`reaction_removed`](#reaction_removed-trigger)
 - [`reaction_removed`](#reaction_removed-trigger)
 - [`reaction`](#reaction-trigger)
-- [`thread_joined`](#thread_joined-trigger)
+- [`thread_created`](#thread_created-trigger)
 - [`user_banned`](#user_banned-trigger)
 - [`user_unbanned`](#user_unbanned-trigger)
 - [`user_updated`](#user_updated-trigger)
@@ -241,9 +241,9 @@ Additional fields:
 - `actor_roles: Optional[RolesGuard]`
   - The actor roles to match against. If empty, all roles will match.
 
-#### `thread_joined` trigger
+#### `thread_created` trigger
 
-Fires when an `on_thread_join` event is received.
+Fires when an `on_thread_join` event is received without already being a member.
 
 See: https://discordpy.readthedocs.io/en/master/api.html#discord.on_thread_join
 
