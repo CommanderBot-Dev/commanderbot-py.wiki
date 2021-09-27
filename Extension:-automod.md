@@ -325,6 +325,7 @@ Available conditions:
 - [`none_of`](#none_of-condition)
 - [`not`](#not-condition)
 - [`throw_error`](#throw_error-condition)
+- [`wait`](#wait-condition)
 
 #### `actor_account_age` condition
 
@@ -521,6 +522,15 @@ Additional fields:
 - `error: str`
   - A human-readable error message.
 
+#### `wait` condition
+
+Wait a certain amount of time before continuing.
+
+Additional fields:
+
+- `delay: Optional[timedelta]`
+  - How long to wait for.
+
 ### Actions
 
 All actions have the following fields:
@@ -545,6 +555,7 @@ Available actions:
 - [`reply_to_message`](#reply_to_message-action)
 - [`send_message`](#send_message-action)
 - [`throw_error`](#throw_error-action)
+- [`wait`](#wait-action)
 
 #### `add_reactions` action
 
@@ -727,6 +738,15 @@ Additional fields:
 
 - `error: str`
   - A human-readable error message.
+
+#### `wait` action
+
+Wait a certain amount of time before continuing.
+
+Additional fields:
+
+- `delay: Optional[timedelta]`
+  - How long to wait for.
 
 ### Other data structures
 
