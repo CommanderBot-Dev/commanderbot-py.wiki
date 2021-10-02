@@ -603,6 +603,23 @@ Additional fields:
 
 Delete the message in context.
 
+#### `edit_thread` action
+
+Delete the message in context.
+
+Additional fields:
+
+- `name: Optional[str]`
+  - The new name of the thread.
+- `archived: Optional[bool]`
+  - Whether to archive the thread or not.
+- `locked: Optional[bool]`
+  - Whether to lock the thread or not.
+- `slowmode_delay: Optional[int]`
+  - Specifies the slowmode rate limit for user in this thread, in seconds. A value of `0` disables slowmode. The maximum value possible is `21600`.
+- `auto_archive_duration: Optional[int]`
+  - The new duration in minutes before a thread is automatically archived for inactivity. Must be one of `60`, `1440`, `4320`, or `10080`.
+
 #### `join_thread` action
 
 Join the thread in context.
