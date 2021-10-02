@@ -727,6 +727,8 @@ Additional fields:
   - The channel to send the message in. Defaults to the channel in context.
 - `allowed_mentions: Optional[AllowedMentions]`
   - The types of mentions allowed in the message. Unless otherwise specified, only "everyone" mentions will be suppressed.
+- `delete_after: Optional[timedelta]`
+  - The amount of time to delete the message after, if at all.
 
 #### `throw_error` action
 
