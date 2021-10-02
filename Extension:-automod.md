@@ -1004,6 +1004,10 @@ The following fields are available by default for all events that contain the re
   - `channel_id`
   - `channel_name`
   - `channel_mention`
+- Events with a thread:
+  - `thread_id`
+  - `thread_name`
+  - `thread_mention`
 - Events with a message:
   - `message_id`
   - `message_content`
@@ -1012,6 +1016,12 @@ The following fields are available by default for all events that contain the re
 - Events with a reaction:
   - `reaction_emoji`
   - `reaction_count`
+- Events with a user:
+  - `author_id`
+  - `author_name`
+  - `author_username`
+  - `author_discriminator`
+  - `author_mention`
 - Events with an author/actor/member:
   - `author_id` / `actor_id` / `member_id`
   - `author_name` / `actor_name` / `member_name`
@@ -1023,11 +1033,16 @@ The following fields are available by default for all events that contain the re
   - `author_joined_at` / `actor_joined_at` / `member_joined_at`
   - `author_member_for` / `actor_member_for` / `member_member_for`
   - `author_created_at` / `actor_created_at` / `member_created_at`
-- Events with a user:
-  - `author_id`
-  - `author_name`
-  - `author_username`
-  - `author_discriminator`
-  - `author_mention`
+- Events with a thread owner:
+  - `thread_owner_id`
+  - `thread_owner_name`
+  - `thread_owner_username`
+  - `thread_owner_discriminator`
+  - `thread_owner_mention`
+  - `thread_owner_display_name`
+  - `thread_owner_nick`
+  - `thread_owner_joined_at`
+  - `thread_owner_member_for`
+  - `thread_owner_created_at`
 
 Some triggers, conditions, and actions will provide additional event metadata based on context.
