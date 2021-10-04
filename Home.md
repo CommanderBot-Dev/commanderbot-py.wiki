@@ -1,5 +1,6 @@
 Welcome to the `commanderbot-py` wiki!
 
+- [Contributing](./Contributing)
 - [Database configuration](./Database-configuration)
 
 ## Extensions
