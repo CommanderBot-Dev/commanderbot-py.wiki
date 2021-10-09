@@ -85,6 +85,7 @@ Available triggers:
 - [`reaction_removed`](#reaction_removed-trigger)
 - [`reaction`](#reaction-trigger)
 - [`thread_created`](#thread_created-trigger)
+- [`thread_updated`](#thread_updated-trigger)
 - [`user_banned`](#user_banned-trigger)
 - [`user_unbanned`](#user_unbanned-trigger)
 - [`user_updated`](#user_updated-trigger)
@@ -252,6 +253,17 @@ Additional fields:
 - `parent_channels: Optional[ChannelsGuard]`
   - The parent channels to match against. If empty, all channels will match.
 
+#### `thread_updated` trigger
+
+Fires when an `on_thread_update` event is received.
+
+See: https://discordpy.readthedocs.io/en/master/api.html#discord.on_thread_update
+
+Additional fields:
+
+- `parent_channels: Optional[ChannelsGuard]`
+  - The parent channels to match against. If empty, all channels will match.
+
 #### `reaction` trigger
 
 Fires when an `on_reaction_add` or `on_reaction_remove` event is received.
@@ -324,6 +336,7 @@ Available conditions:
 - [`message_mentions_users`](#message_mentions_users-condition)
 - [`none_of`](#none_of-condition)
 - [`not`](#not-condition)
+- [`thread_auto_archive_duration`](#thread_auto_archive_duration-condition)
 - [`throw_error`](#throw_error-condition)
 - [`wait`](#wait-condition)
 
@@ -510,6 +523,13 @@ Additional fields:
 
 - `conditions: Tuple[Condition]`
   - The sub-conditions to check.
+
+#### `thread_auto_archive_duration` condition
+
+Passes if the thread's auto archive duration is within the given range.
+
+- `auto_archive_duration: IntegerRange`
+  - The range of the auto archive duration to check.
 
 #### `throw_error` condition
 
@@ -1008,6 +1028,10 @@ The following fields are available by default for all events that contain the re
   - `thread_id`
   - `thread_name`
   - `thread_mention`
+  - `thread_archived`
+  - `thread_locked`
+  - `thread_slowmode_delay`
+  - `thread_auto_archive_duration`
 - Events with a message:
   - `message_id`
   - `message_content`
