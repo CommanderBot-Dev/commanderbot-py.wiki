@@ -332,6 +332,7 @@ Available conditions:
 - [`message_has_attachments`](#message_has_attachments-condition)
 - [`message_has_embeds`](#message_has_embeds-condition)
 - [`message_has_links`](#message_has_links-condition)
+- [`message_has_mentions`](#message_has_mentions-condition)
 - [`message_mentions_roles`](#message_mentions_roles-condition)
 - [`message_mentions_users`](#message_mentions_users-condition)
 - [`none_of`](#none_of-condition)
@@ -351,13 +352,21 @@ Additional fields:
 - `less_than: Optional[timedelta]`
   - The upper bound to check against,if any.
 
+#### `actor_is_bot` condition
+
+Check if the actor in context is a bot.
+
 #### `actor_is_not_bot` condition
 
-Check if the actor in context is not a bot.
+Check if the actor in context is _not_ a bot.
 
 #### `actor_is_not_self` condition
 
-Check if the actor in context is not the bot itself.
+Check if the actor in context is _not_ the bot itself.
+
+#### `actor_is_self` condition
+
+Check if the actor in context is the bot itself.
 
 #### `actor_roles` condition
 
@@ -401,13 +410,21 @@ Additional fields:
 - `less_than: Optional[timedelta]`
   - The upper bound to check against,if any.
 
+#### `author_is_bot` condition
+
+Check if the author in context is a bot.
+
 #### `author_is_not_bot` condition
 
-Check if the author in context is not a bot.
+Check if the author in context is _not_ a bot.
 
 #### `author_is_not_self` condition
 
-Check if the author in context is not the bot itself.
+Check if the author in context is _not_ the bot itself.
+
+#### `author_is_self` condition
+
+Check if the author in context is the bot itself.
 
 #### `author_roles` condition
 
@@ -478,6 +495,15 @@ Additional fields:
 
 - `count: Optional[IntegerRange]`
   - The number of links to check for, if bounded.
+
+#### `message_has_mentions` condition
+
+Check if the message has mentions.
+
+Additional fields:
+
+- `count: Optional[IntegerRange]`
+  - The number of mentions to check for, if bounded.
 
 #### `message_mentions_roles` condition
 
@@ -564,6 +590,7 @@ Available actions:
 - [`add_roles_to_actor`](#add_roles_to_actor-action)
 - [`add_roles_to_author`](#add_roles_to_author-action)
 - [`add_users_to_thread`](#add_users_to_thread-action)
+- [`check_messages`](#check_messages-action)
 - [`delete_message`](#delete_message-action)
 - [`join_thread`](#join_thread-action)
 - [`log_message`](#log_message-action)
@@ -618,6 +645,17 @@ Additional fields:
   - The users to add to the thread.
 - `roles: Tuple[RoleID]`
   - The roles to add to the thread. Any user with any of these roles will be added.
+
+#### `check_messages` action
+
+Check recent messages and apply actions to those that pass the conditions.
+
+Additional fields:
+
+- `conditions: Tuple[AutomodCondition]`: The conditions to check messages against.
+- `actions: Tuple[AutomodAction]`: The actions to apply to messages that pass the conditions.
+- `lookup_limit: Optional[int]`: The number of messages to fetch and check. Defaults to 100.
+- `channel: Optional[ChannelID]`: The channel to perform the search in. Defaults to the channel in context.
 
 #### `delete_message` action
 
