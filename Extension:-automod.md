@@ -652,10 +652,14 @@ Check recent messages and apply actions to those that pass the conditions.
 
 Additional fields:
 
-- `conditions: Tuple[AutomodCondition]`: The conditions to check messages against.
-- `actions: Tuple[AutomodAction]`: The actions to apply to messages that pass the conditions.
-- `lookup_limit: Optional[int]`: The number of messages to fetch and check. Defaults to 100.
-- `channel: Optional[ChannelID]`: The channel to perform the search in. Defaults to the channel in context.
+- `conditions: Tuple[AutomodCondition]`
+  - The conditions to check messages against.
+- `actions: Tuple[AutomodAction]`
+  - The actions to apply to messages that pass the conditions.
+- `lookup_limit: Optional[int]`
+  - The number of messages to fetch and check. Defaults to 100.
+- `channel: Optional[ChannelID]`
+  - The channel to perform the search in. Defaults to the channel in context.
 
 #### `delete_message` action
 
@@ -931,6 +935,8 @@ The following fields are available:
   - The channels to include. A channel will match if it is in this set.
 - `exclude: Set[ChannelID]`
   - The channels to exclude. A channel will match if it is not in this set.
+- `ignore_threads: Optional[bool]`
+  - Whether to ignore threads.
 
 Works similar to other guards but with channel IDs:
 
