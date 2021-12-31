@@ -110,6 +110,8 @@ See: https://discordpy.readthedocs.io/en/stable/api.html?highlight=events#discor
 
 Additional fields:
 
+- `channel_types: Optional[ChannelTypesGuard]`
+  - The channel types to match against. If empty, all channel types will match.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `roles: Optional[RolesGuard]`
@@ -203,6 +205,8 @@ Additional fields:
 
 - `content: Optional[str]`
   - The exact message content to match. If provided, the message must match one of these strings exactly. For more complex/flexible matching logic, consider using the `message_content_contains` or `message_content_matches` conditions.
+- `channel_types: Optional[ChannelTypesGuard]`
+  - The channel types to match against. If empty, all channel types will match.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `author_roles: Optional[RolesGuard]`
@@ -218,6 +222,8 @@ Additional fields:
 
 - `reactions: Optional[ReactionsGuard]`
   - The reactions to match against. If empty, all reactions will match.
+- `channel_types: Optional[ChannelTypesGuard]`
+  - The channel types to match against. If empty, all channel types will match.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `author_roles: Optional[RolesGuard]`
@@ -235,6 +241,8 @@ Additional fields:
 
 - `reactions: Optional[ReactionsGuard]`
   - The reactions to match against. If empty, all reactions will match.
+- `channel_types: Optional[ChannelTypesGuard]`
+  - The channel types to match against. If empty, all channel types will match.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `author_roles: Optional[RolesGuard]`
@@ -277,6 +285,8 @@ Additional fields:
 
 - `reactions: Optional[ReactionsGuard]`
   - The reactions to match against. If empty, all reactions will match.
+- `channel_types: Optional[ChannelTypesGuard]`
+  - The channel types to match against. If empty, all channel types will match.
 - `channels: Optional[ChannelsGuard]`
   - The channels to match against. If empty, all channels will match.
 - `author_roles: Optional[RolesGuard]`
@@ -836,6 +846,7 @@ The following additional data structures are available:
 - [`AllowedMentions`](#AllowedMentions)
 - [`LogOptions`](#LogOptions)
 - [`ChannelsGuard`](#ChannelsGuard)
+- [`ChannelTypesGuard`](#ChannelTypesGuard)
 - [`datetime.datetime`](#datetime.datetime)
 - [`datetime.timedelta`](#datetime.timedelta)
 - [`IntegerRange`](#IntegerRange)
@@ -935,14 +946,29 @@ The following fields are available:
   - The channels to include. A channel will match if it is in this set.
 - `exclude: Set[ChannelID]`
   - The channels to exclude. A channel will match if it is not in this set.
-- `ignore_threads: Optional[bool]`
-  - Whether to ignore threads.
 
 Works similar to other guards but with channel IDs:
 
 ```yaml
 channels: [123456789987654321, 111222333444555666]
 ```
+
+#### `ChannelTypesGuard`
+
+Check whether a channel is of a certain type.
+
+The following fields are available:
+
+- `include: Set[ChannelID]`
+  - The channel types to include. A channel will match if it's one of these types.
+- `exclude: Set[ChannelID]`
+  - The channel types to exclude. A channel will match if it's not one of these types.
+
+The following channel types are available:
+
+- `text`
+- `thread`
+- `other`
 
 #### `IntegerRange`
 
