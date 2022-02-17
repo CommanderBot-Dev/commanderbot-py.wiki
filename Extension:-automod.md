@@ -328,15 +328,22 @@ All conditions have the following fields:
 Available conditions:
 
 - [`actor_account_age`](#actor_account_age-condition)
+- [`actor_is_bot`](#actor_is_bot-condition)
 - [`actor_is_not_bot`](#actor_is_not_bot-condition)
 - [`actor_is_not_self`](#actor_is_not_self-condition)
+- [`actor_is_self`](#actor_is_self-condition)
+- [`actor_member_for`](#actor_member_for-condition)
 - [`actor_roles`](#actor_roles-condition)
 - [`any_of`](#any_of-condition)
 - [`all_of`](#all_of-condition)
 - [`author_account_age`](#author_account_age-condition)
+- [`author_is_bot`](#author_is_bot-condition)
 - [`author_is_not_bot`](#author_is_not_bot-condition)
 - [`author_is_not_self`](#author_is_not_self-condition)
+- [`author_is_self`](#author_is_self-condition)
+- [`author_member_for`](#author_member_for-condition)
 - [`author_roles`](#author_roles-condition)
+- [`member_for`](#member_for-condition)
 - [`message_content_contains`](#message_content_contains-condition)
 - [`message_content_matches`](#message_content_matches-condition)
 - [`message_has_attachments`](#message_has_attachments-condition)
@@ -377,6 +384,17 @@ Check if the actor in context is _not_ the bot itself.
 #### `actor_is_self` condition
 
 Check if the actor in context is the bot itself.
+
+#### `actor_member_for` condition
+
+Check if the actor has been on the server for a certain amount of time.
+
+Additional fields:
+
+- `at_least: Optional[timedelta]`
+  - The lower bound to check against, if any.
+- `at_most: Optional[timedelta]`
+  - The upper bound to check against,if any.
 
 #### `actor_roles` condition
 
@@ -436,6 +454,17 @@ Check if the author in context is _not_ the bot itself.
 
 Check if the author in context is the bot itself.
 
+#### `author_member_for` condition
+
+Check if the author has been on the server for a certain amount of time.
+
+Additional fields:
+
+- `at_least: Optional[timedelta]`
+  - The lower bound to check against, if any.
+- `at_most: Optional[timedelta]`
+  - The upper bound to check against,if any.
+
 #### `author_roles` condition
 
 Check if the author in context has certain roles.
@@ -444,6 +473,17 @@ Additional fields:
 
 - `roles: RolesGuard`
   - The roles to match against.
+
+#### `member_for` condition
+
+Check if the member has been on the server for a certain amount of time.
+
+Additional fields:
+
+- `at_least: Optional[timedelta]`
+  - The lower bound to check against, if any.
+- `at_most: Optional[timedelta]`
+  - The upper bound to check against,if any.
 
 #### `message_content_contains` condition
 
@@ -602,6 +642,7 @@ Available actions:
 - [`add_users_to_thread`](#add_users_to_thread-action)
 - [`check_messages`](#check_messages-action)
 - [`delete_message`](#delete_message-action)
+- [`dm_member`](#dm_member-action)
 - [`join_thread`](#join_thread-action)
 - [`log_message`](#log_message-action)
 - [`remove_all_reactions`](#remove_all_reactions-action)
@@ -674,6 +715,15 @@ Additional fields:
 #### `delete_message` action
 
 Delete the message in context.
+
+#### `dm_member` action
+
+Send a direct message to the member in question.
+
+Additional fields:
+
+- `content: str`
+  - The content of the message to send.
 
 #### `edit_thread` action
 
