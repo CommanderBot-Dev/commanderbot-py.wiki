@@ -146,7 +146,7 @@ Note that the two files `bot.json` and `bot.token` as well as the entire `data` 
 
 ### Create launch configuration
 
-Create `.vscode/launch.json` to define launch/debug configuration for the bot. Here's a startign template that uses the git-ignored `bot.json` and `bot.token` files:
+Create `.vscode/launch.json` to define launch/debug configuration for the bot. Here's a starting template that sets the working directory to the git-ignored `bot` folder, and reads configuration from `bot.json`:
 
 ```json
 {
@@ -158,8 +158,15 @@ Create `.vscode/launch.json` to define launch/debug configuration for the bot. H
       "request": "launch",
       "module": "commanderbot",
       "console": "integratedTerminal",
-      "args": ["bot.json", "--tokenfile", "bot.token", "--log", "INFO"]
+      "cwd": "${workspaceFolder}/bot",
+      "args": ["bot.json", "--log", "INFO"]
     }
   ]
 }
+```
+
+You will also need to provide a bot token to log-in with. One option is to create a `.env` file under the same git-ignored `bot` folder, and use it to set the `BOT_TOKEN` environment variable:
+
+```
+BOT_TOKEN=put_your_bot_token_here
 ```
