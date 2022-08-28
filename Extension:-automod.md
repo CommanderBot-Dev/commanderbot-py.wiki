@@ -252,9 +252,9 @@ Additional fields:
 
 #### `thread_created` trigger
 
-Fires when an `on_thread_join` event is received without already being a member.
+Fires when an `on_thread_create` event is received.
 
-See: https://discordpy.readthedocs.io/en/master/api.html#discord.on_thread_join
+See: https://discordpy.readthedocs.io/en/stable/api.html#discord.on_thread_create
 
 Additional fields:
 
@@ -265,7 +265,7 @@ Additional fields:
 
 Fires when an `on_thread_update` event is received.
 
-See: https://discordpy.readthedocs.io/en/master/api.html#discord.on_thread_update
+See: https://discordpy.readthedocs.io/en/stable/api.html#discord.on_thread_update
 
 Additional fields:
 
