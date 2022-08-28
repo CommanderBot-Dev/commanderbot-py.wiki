@@ -11,6 +11,7 @@ Welcome to the `commanderbot-py` wiki!
 - `invite`
 - `jira`
 - `kick`
+- `mccq`
 - [`pack`](./Extension:-pack)
 - `ping`
 - `poster_board`
